@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiara — Portofolio Akademik</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #f7f0d4;
+            --surface: #fffdf5;
+            --butter: #ecd98d;
+            --butter-deep: #d9be5f;
+            --cocoa: #6b4730;
+            --cocoa-dark: #482d1d;
+            --cocoa-soft: #efe3d6;
+            --ink: #2c1d14;
+            --muted: #6d5849;
+            --line: #e2d1b5;
+            --radius: 18px;
+        }
+
+        /* =========================
+   ANDROID MOBILE
+========================= */
+
+.android-toolbar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.android-search {
+    flex: 1;
+    min-width: 220px;
+    padding: 11px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.android-search:focus {
+    border-color: var(--cocoa);
+}
+
+.android-filters {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.android-filter {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.android-filter:hover,
+.android-filter.active {
+    background: var(--cocoa);
+    border-color: var(--cocoa);
+    color: var(--butter);
+}
+
+.android-count {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.android-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.android-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: .2s;
+}
+
+.android-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--cocoa);
+    box-shadow: 0 12px 28px rgba(72,45,29,.1);
+}
+
+.android-content {
+    padding: 18px;
+}
+
+.android-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.android-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--cocoa);
+    text-transform: uppercase;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.status-selesai {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-proses {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-draft {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.android-card h3 {
+    color: var(--cocoa-dark);
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.android-description {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.android-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 15px;
+}
+
+.android-tech span {
+    background: var(--cocoa-soft);
+    color: var(--cocoa-dark);
+    border-radius: 999px;
+    padding: 5px 9px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.android-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.android-main-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    background: var(--cocoa);
+    color: #fffdf5;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.android-main-action:hover {
+    background: var(--cocoa-dark);
+    color: var(--butter);
+}
+
+.android-icon-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.android-empty {
+    grid-column: 1 / -1;
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: 16px;
+    padding: 35px;
+    text-align: center;
+    color: var(--muted);
+}
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand-serif {
+            font-family: 'Fraunces', serif;
+            letter-spacing: -0.01em;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(12px);
+            background: rgba(247, 240, 212, 0.92);
+            border-bottom: 1px solid var(--line);
+            width: 100%;
+        }
+
+        .topbar-inner {
+            width: 100%;
+            padding: 0.9rem clamp(1rem, 3vw, 2.5rem);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+            color: var(--cocoa-dark);
+            font-weight: 700;
+        }
+
+        .brand-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--cocoa);
+            box-shadow: 0 0 0 4px var(--butter);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+            background: var(--surface);
+            padding: 0.3rem;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+        }
+
+        .nav-tab {
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            padding: 0.45rem 0.95rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-tab.active, .nav-tab:hover {
+            background: var(--cocoa);
+            color: var(--butter);
+        }
+
+        .actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+
+        .btn {
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--cocoa-dark);
+            padding: 0.55rem 1rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: 0.2s;
+        }
+
+        .btn:hover { border-color: var(--cocoa); background: var(--butter); }
+        .btn-cocoa { background: var(--cocoa); border-color: var(--cocoa); color: #fffdf5; }
+        .btn-cocoa:hover { background: var(--cocoa-dark); color: var(--butter); }
+        .btn-butter { background: var(--butter); border-color: var(--butter-deep); color: var(--cocoa-dark); }
+        .btn-butter:hover { background: var(--butter-deep); }
+
+        .wrap {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 1.75rem clamp(1rem, 3vw, 2.5rem) 4rem;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(250px, 320px) 1fr;
+            gap: 2.25rem;
+            background: linear-gradient(135deg, var(--surface) 60%, #f5e6a8 100%);
+            border: 1px solid var(--line);
+            border-radius: 26px;
+            padding: clamp(1.25rem, 3vw, 2.25rem);
+            margin-bottom: 1.5rem;
+            align-items: center;
+            width: 100%;
+        }
+
+        .photo-frame {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 3 / 4;
+            border: 4px solid #fffdf5;
+            box-shadow: 0 14px 30px rgba(72, 45, 29, 0.16);
+            background: var(--cocoa-soft);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 0.75rem;
+            left: 0.75rem;
+            background: rgba(72, 45, 29, 0.88);
+            color: var(--butter);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.28rem 0.75rem;
+            border-radius: 999px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--butter);
+            color: var(--cocoa-dark);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.32rem 0.85rem;
+            border-radius: 999px;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero h1 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.15; margin-bottom: 0.65rem; color: var(--cocoa-dark); }
+        .hero .lead { color: var(--muted); font-size: 0.98rem; margin-bottom: 1.25rem; max-width: 78ch; }
+
+        .meta-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 0.85rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .meta-box {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 0.8rem 1rem;
+        }
+
+        .meta-box small { display: block; color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; }
+        .meta-box strong { font-size: 0.92rem; color: var(--cocoa-dark); }
+
+        .page { display: none; animation: fadeIn 0.25s ease; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .section-head h2 { font-size: 1.55rem; color: var(--cocoa-dark); }
+        .section-head p { color: var(--muted); font-size: 0.9rem; }
+
+      .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem; }
+.tile {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+.span-4 { grid-column: span 4; }
+.span-6 { grid-column: span 6; }
+.span-12 { grid-column: span 12; }
+
+/* Samakan lebar & proporsi kotak KKN dengan 3 kotak di atas */
+.bento .tile.kkn-tile {
+    grid-column: span 4;
+    width: 100%;
+    aspect-ratio: 4 / 3; /* opsional: biar lebih terasa persegi/kotak */
+}
+
+        .tile-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; color: var(--cocoa); }
+        .pill {
+            font-size: 0.73rem;
+            font-weight: 700;
+            padding: 0.24rem 0.7rem;
+            border-radius: 999px;
+            background: var(--cocoa-soft);
+            color: var(--cocoa-dark);
+        }
+        .pill.butter { background: var(--butter); color: var(--cocoa-dark); }
+        .tile h3 { font-size: 1.18rem; margin-bottom: 0.35rem; color: var(--cocoa-dark); }
+        .tile p { color: var(--muted); font-size: 0.89rem; margin-bottom: 1rem; }
+        .tile-link {
+            width: fit-content;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.42rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--cocoa-soft);
+            color: var(--cocoa-dark);
+            font-weight: 700;
+            font-size: 0.84rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tile-link:hover { background: var(--cocoa); border-color: var(--cocoa); color: var(--butter); }
+
+        .cv-card {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 1.15rem 1.3rem;
+            margin-top: 1rem;
+        }
+        .cv-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
+        .cv-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .cv-frame { display: block; width: 100%; height: 520px; border: 1px solid var(--line); border-radius: 14px; background: var(--cocoa-soft); }
+
+        .task-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+        .task-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            transition: 0.2s;
+        }
+        .task-card:hover { border-color: var(--cocoa); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(72, 45, 29, 0.08); }
+        .task-meta { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+        .task-card h4 { font-size: 1rem; font-weight: 700; color: var(--cocoa-dark); }
+        .task-card p { font-size: 0.86rem; color: var(--muted); flex: 1; }
+        .task-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 0.35rem; }
+        .task-actions a { color: var(--cocoa); font-weight: 700; font-size: 0.84rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; }
+        .icon-btn { border: none; background: transparent; color: var(--muted); cursor: pointer; padding: 0.25rem; }
+        .icon-btn:hover { color: #991b1b; }
+
+        .php-12 { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.85rem; }
+        .php-item {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-left: 5px solid var(--cocoa);
+            border-radius: 12px;
+            padding: 0.95rem 1rem;
+            text-decoration: none;
+            color: var(--ink);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.2s;
+        }
+        .php-item:hover { border-left-color: var(--butter-deep); background: #fff9e0; transform: translateY(-2px); }
+        .php-item strong { display: block; font-size: 0.92rem; color: var(--cocoa-dark); }
+        .php-item span { font-size: 0.77rem; color: var(--muted); }
+
+        .kkn-banner {
+            background: linear-gradient(120deg, var(--cocoa-dark), var(--cocoa) 65%, #7c5332);
+            color: #fffdf5;
+            border-radius: 22px;
+            padding: 1.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.25rem;
+        }
+        .kkn-banner h2, .kkn-banner p { color: #fffdf5; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+        .kkn-banner p { max-width: 72ch; font-size: 0.93rem; margin-top: 0.35rem; }
+
+        .news-filters { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        .filter-chip {
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--muted);
+            padding: 0.42rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .filter-chip.active, .filter-chip:hover { background: var(--butter); border-color: var(--cocoa); color: var(--cocoa-dark); }
+
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 0.85rem; }
+        .news-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 0.95rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+        .news-thumb {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--cocoa-soft);
+            margin-bottom: 0.25rem;
+            display: block;
+        }
+        .news-source { font-size: 0.7rem; font-weight: 700; color: var(--cocoa); text-transform: uppercase; }
+        .news-card h4 { font-size: 0.9rem; line-height: 1.35; color: var(--cocoa-dark); flex: 1; }
+        .news-tag { font-size: 0.74rem; color: var(--muted); }
+
+        dialog {
+            margin: auto;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 1.5rem;
+            background: var(--surface);
+            color: var(--ink);
+            width: min(520px, calc(100vw - 2rem));
+            box-shadow: 0 24px 60px rgba(44, 29, 20, 0.25);
+        }
+        dialog::backdrop { background: rgba(44, 29, 20, 0.45); backdrop-filter: blur(3px); }
+        .field { margin-bottom: 0.9rem; }
+        .field label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.3rem; color: var(--cocoa-dark); }
+        .field input, .field textarea {
+            width: 100%;
+            padding: 0.6rem 0.75rem;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #fff;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem; }
+
+        footer {
+            width: 100%;
+            border-top: 1px solid var(--line);
+            background: var(--surface);
+            padding: 1.5rem clamp(1rem, 3vw, 2.5rem);
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+/* =========================
+   TAMBAHAN PORTOFOLIO
+   ========================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.85rem;
+    margin-top: 1.25rem;
+}
+
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.15rem;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--cocoa);
+    box-shadow: 0 10px 24px rgba(72, 45, 29, 0.08);
+}
+
+.stat-icon {
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 0.6rem;
+    border-radius: 12px;
+    background: var(--butter);
+    color: var(--cocoa-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-card strong {
+    display: block;
+    font-family: 'Fraunces', serif;
+    font-size: 1.55rem;
+    color: var(--cocoa-dark);
+}
+
+.stat-card span {
+    font-size: 0.76rem;
+    color: var(--muted);
+}
+
+.home-extra {
+    margin-top: 1.5rem;
+}
+
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 0.8rem;
+}
+
+.skill-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.8rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--cocoa-dark);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.skill-chip i {
+    color: var(--cocoa);
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 0.8rem;
+}
+
+.project-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.2rem;
+    transition: 0.2s;
+}
+
+.project-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--cocoa);
+    box-shadow: 0 10px 24px rgba(72, 45, 29, 0.08);
+}
+
+.project-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    background: var(--cocoa-soft);
+    color: var(--cocoa);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+}
+
+.project-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.35rem;
+}
+
+.project-card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 0.9rem;
+}
+
+.project-card a {
+    color: var(--cocoa);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.project-card a:hover {
+    color: var(--cocoa-dark);
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 860px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-frame {
+        max-width: 260px;
+        margin: 0 auto;
+    }
+
+    .span-4,
+    .span-6,
+    .span-12,
+    .bento .tile.kkn-tile {
+        grid-column: span 12;
+    }
+
+    .cv-frame {
+        height: 340px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <a href="#beranda" class="brand" onclick="switchPage('beranda')">
+            <span class="brand-dot"></span>
+            <span class="brand-serif">TiaraNhazifa'sPage</span>
+        </a>
+
+        <div class="nav-tabs" role="tablist">
+            <button class="nav-tab active" data-page="beranda" onclick="switchPage('beranda')">Ringkasan</button>
+            <button class="nav-tab" data-page="akademik" onclick="switchPage('akademik')">Tugas &amp; Ujian</button>
+            <button class="nav-tab" data-page="php" onclick="switchPage('php')">PHP (1–12)</button>
+            <button class="nav-tab" data-page="pbo" onclick="switchPage('pbo')">PBO</button>
+            <button class="nav-tab" data-page="android" onclick="switchPage('android')">Android Mobile</button>
+            <button class="nav-tab" data-page="kkn" onclick="switchPage('kkn')">Page KKN</button>
+            <button class="nav-tab" data-page="tentang" onclick="switchPage('tentang')">Tentang Saya</button>
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-cocoa" onclick="openAddModal()"><i class="fa-solid fa-plus"></i> Tambah Tugas</button>
+            <a class="btn btn-butter" href="https://wa.me/6289503517413" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WA</a>
+            <a class="btn" href="https://www.instagram.com/tiaranhazziefa_/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> @tiaranhazziefa</a>
+        </div>
+    </div>
+</header>
+
+<main class="wrap">
+    <!-- PAGE: BERANDA (tanpa CV di bawah) -->
+    <section class="page active" id="page-beranda">
+        <div class="hero">
+            <div class="photo-frame">
+                <img src="fotocv.jpeg" alt="Foto CV Mutiara Nhazifa Maulvi Wibowo">
+                <span class="photo-caption">CV • Sistem Informasi</span>
+            </div>
+
+            <div>
+                <div class="eyebrow"><i class="fa-solid fa-sparkles"></i> STTIKOM Insan Unggul • Semester 5</div>
+                <h1>Mutiara Nhazifa Maulvi Wibowo</h1>
+                <p class="lead">
+                    Arsip kuliah, praktikum PHP, proyek PBO, tulisan materi, UTS/UAS, serta catatan lapangan KKN Kelompok 2 Kelurahan Grogol.
+                    Meracik antarmuka web, basis data, dan konten visual.
+                </p>
+
+                <div class="meta-strip">
+                    <div class="meta-box">
+                        <small>WhatsApp</small>
+                        <strong><a href="https://wa.me/6289503517413" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">0895-0351-7413</a></strong>
+                    </div>
+                    <div class="meta-box">
+                        <small>Instagram Pribadi</small>
+                        <strong><a href="https://www.instagram.com/tiaranhazziefa_/" target="_blank" rel="noopener" style="color:var(--cocoa);text-decoration:none;">@tiaranhazziefa_</a></strong>
+                    </div>
+                    <div class="meta-box">
+                        <small>Pengalaman</small>
+                        <strong>Live Host Shopee &amp; PDD KKN</strong>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-cocoa" onclick="switchPage('kkn')"><i class="fa-solid fa-newspaper"></i> Buka Page KKN</button>
+                    <button class="btn" onclick="exportTasks()"><i class="fa-solid fa-download"></i> Export JSON</button>
+                    <button class="btn" onclick="resetTasks()"><i class="fa-solid fa-rotate-left"></i> Reset Default</button>
+                </div>
+            </div>
+        </div>
+
+      <div class="bento">
+            <div class="tile span-4">
+                <div>
+                    <div class="tile-top"><span class="pill">Akademik</span><i class="fa-solid fa-book"></i></div>
+                    <h3>Tulisan</h3>
+                    <p>Ringkasan kuliah, catatan teori, dan referensi Sistem Informasi.</p>
+                </div>
+                <button class="tile-link" onclick="switchPage('akademik', 'materi')">Buka catatan <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+            <div class="tile span-4">
+                <div>
+                    <div class="tile-top"><span class="pill butter">Praktikum</span><i class="fa-solid fa-code"></i></div>
+                    <h3>PHP (1–12)</h3>
+                    <p>Modul latihan PHP lengkap dari sintaks dasar hingga form &amp; database.</p>
+                </div>
+                <button class="tile-link" onclick="switchPage('php')">Lihat 12 latihan <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+            <div class="tile span-4">
+                <div>
+                    <div class="tile-top"><span class="pill">Arsip ZIP</span><i class="fa-solid fa-laptop-code"></i></div>
+                    <h3>PBO</h3>
+                    <p>Arsip aplikasi VB.NET, SQL Server, dan Access yang pernah dikerjakan.</p>
+                </div>
+                <button class="tile-link" onclick="switchPage('pbo')">Lihat proyek PBO <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+            <div class="tile span-4 kkn-tile">
+                <div>
+                    <div class="tile-top"><span class="pill butter">Lapangan</span><i class="fa-solid fa-people-group"></i></div>
+                    <h3>KKN Cikebel Bawah • Divisi PDD</h3>
+                    <p>13 liputan media, program kerja masyarakat, dan tautan Instagram @tiaranhazziefa_ .</p>
+                </div>
+                <button class="tile-link" onclick="switchPage('kkn')">Buka Page KKN <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+                    </div> <!-- penutup bento -->
+
+
+        <!-- SKILLS -->
+        <div class="home-extra">
+            <div class="section-head">
+                <div>
+                    <h2>Skills &amp; Kemampuan</h2>
+                    <p>Teknologi dan bidang yang pernah dipelajari selama perkuliahan.</p>
+                </div>
+            </div>
+
+            <div class="skills-grid">
+
+                <span class="skill-chip">
+                    <i class="fa-brands fa-html5"></i>
+                    HTML
+                </span>
+
+                <span class="skill-chip">
+                    <i class="fa-brands fa-css3-alt"></i>
+                    CSS
+                </span>
+
+                <span class="skill-chip">
+                    <i class="fa-brands fa-js"></i>
+                    JavaScript
+                </span>
+
+                <span class="skill-chip">
+                    <i class="fa-brands fa-php"></i>
+                    PHP
+                </span>
+
+                <span class="skill-chip">
+                    <i class="fa-solid fa-database"></i>
+                    MySQL
+                </span>
+
+                <span class="skill-chip">
+                    <i class="fa-solid fa-code"></i>
+                    Java
+                </span>
+
+                <span class="skill-chip">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    Android Studio
+                </span>
+
+                <span class="skill-chip">
+                    <i class="fa-solid fa-palette"></i>
+                    UI/UX
+                </span>
+
+                <span class="skill-chip">
+                    <i class="fa-solid fa-camera"></i>
+                    Dokumentasi
+                </span>
+
+                <span class="skill-chip">
+                    <i class="fa-solid fa-photo-film"></i>
+                    Multimedia
+                </span>
+
+            </div>
+        </div>
+
+
+        <!-- PROJECT UNGGULAN -->
+        <div class="home-extra">
+
+            <div class="section-head">
+                <div>
+                    <h2>Project Unggulan</h2>
+                    <p>Beberapa proyek web yang pernah dibuat.</p>
+                </div>
+
+                <button class="btn btn-cocoa" onclick="switchPage('akademik')">
+                    Lihat Semua
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="project-grid">
+
+                <article class="project-card">
+                    <div class="project-icon">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+
+                    <h3>Web Undangan Wedding</h3>
+
+                    <p>
+                        Website undangan pernikahan digital
+                        dengan tampilan interaktif dan responsif.
+                    </p>
+
+                    <a href="https://nhazifaatiara-arch.github.io/UndanganWedding/"
+                       target="_blank"
+                       rel="noopener">
+                        Lihat Project
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-icon">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </div>
+
+                    <h3>Web Kafe</h3>
+
+                    <p>
+                        Website bertema kafe yang dibuat
+                        sebagai salah satu proyek web.
+                    </p>
+
+                    <a href="https://nhazifaatiara-arch.github.io/projectCoffeShopp/"
+                       target="_blank"
+                       rel="noopener">
+                        Lihat Project
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-icon">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+
+                    <h3>Web Usaha / Bisnis</h3>
+
+                    <p>
+                        Website profil usaha dengan konsep
+                        sederhana dan modern.
+                    </p>
+
+                    <a href="https://nhazifaatiara-arch.github.io/unknowndesign/"
+                       target="_blank"
+                       rel="noopener">
+                        Lihat Project
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </article>
+
+            </div>
+        </div>
+
+
+    </section>
+                    </div>
+
+        
+    <!-- PAGE: AKADEMIK -->
+    <section class="page" id="page-akademik">
+        <div class="section-head">
+            <div>
+                <h2>Tugas &amp; Ujian</h2>
+                <p>Proyek web GitHub, file materi, dan catatan tugas tambahan (<code>localStorage</code>).</p>
+            </div>
+            <div class="actions">
+                <select id="filterCategory" class="btn" onchange="renderTasks()">
+                    <option value="all">Semua Kategori</option>
+                    <option value="materi">Materi Kuliah</option>
+                    <option value="portofolio">Portofolio</option>
+                    <option value="web2">Web Programming 2</option>
+                    <option value="uts">UTS</option>
+                    <option value="uas">UAS</option>
+                </select>
+                <button class="btn btn-cocoa" onclick="openAddModal()"><i class="fa-solid fa-plus"></i> Tambah Tugas</button>
+            </div>
+        </div>
+
+        <div class="task-grid" id="taskGrid">
+
+    <article class="task-card" data-cat="portofolio">
+        <div class="task-meta">
+            <span>Web</span>
+            <span>GitHub</span>
+        </div>
+
+        <h4>Web Undangan Wedding</h4>
+        <p>Prototipe undangan pernikahan digital.</p>
+
+        <div class="task-actions">
+            <a href="https://nhazifaatiara-arch.github.io/UndanganWedding/" target="_blank" rel="noopener">
+                Buka Repo <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </article>
+
+    <article class="task-card" data-cat="portofolio">
+        <div class="task-meta">
+            <span>Web</span>
+            <span>GitHub</span>
+        </div>
+
+        <h4>Web Kafe</h4>
+        <p>Landing page bertema kafe.</p>
+
+        <div class="task-actions">
+            <a href="https://nhazifaatiara-arch.github.io/projectCoffeShopp/" target="_blank" rel="noopener">
+                Buka Repo <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </article>
+
+    <article class="task-card" data-cat="web2">
+        <div class="task-meta">
+            <span>Web</span>
+            <span>GitHub</span>
+        </div>
+
+        <h4>Web Usaha / Bisnis</h4>
+        <p>Halaman presentasi dan profil usaha.</p>
+
+        <div class="task-actions">
+            <a href="https://nhazifaatiara-arch.github.io/unknowndesign/" target="_blank" rel="noopener">
+                Buka Repo <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </article>
+
+   <article class="task-card" data-cat="materi">
+    <div class="task-meta">
+        <span>APDSI</span>
+        <span>Materi</span>
+    </div>
+
+    <h4>ATM_SISTEM.eap</h4>
+    <p>File materi dari folder materi.</p>
+
+    <div class="task-actions">
+        <a href="materi/ATM_SISTEM.eap" download>
+            Download <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+</article>
+
+<article class="task-card" data-cat="uts">
+    <div class="task-meta">
+        <span>PHP</span>
+        <span>UTS</span>
+    </div>
+
+    <h4>CRUD Mahasiswa</h4>
+    <p>Aplikasi CRUD data mahasiswa menggunakan PHP dan MySQL.</p>
+
+    <div class="task-actions">
+        <a href="http://localhost:8080/web2/crudmhs/" target="_blank" rel="noopener">
+            Buka CRUD <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+</article>
+
+</div>
+
+        <div class="section-head">
+            <div>
+                <h3>Catatan Tugas Tambahan</h3>
+                <p>Tersimpan otomatis di browser (localStorage).</p>
+            </div>
+        </div>
+        <div class="task-grid" id="customTasksGrid"></div>
+    </section>
+
+    <!-- PAGE: PHP (1-12) -->
+    <section class="page" id="page-php">
+        <div class="section-head">
+            <div>
+                <h2>Praktikum PHP — Latihan 1 sampai 12</h2>
+                <p>Dijalankan lewat Apache lokal di <code>http://localhost:8080/web2</code>.</p>
+            </div>
+            <button class="btn btn-cocoa" onclick="openAddModal('php')"><i class="fa-solid fa-plus"></i> Tambah Tugas</button>
+        </div>
+        <div class="php-12" id="phpGrid"></div>
+    </section>
+
+    <!-- PAGE: PBO -->
+    <section class="page" id="page-pbo">
+        <div class="section-head">
+            <div>
+                <h2>Arsip Tugas PBO</h2>
+                <p>Kumpulan file ZIP praktikum, UTS, dan UAS PBO.</p>
+            </div>
+            <button class="btn btn-cocoa" onclick="openAddModal('pbo')"><i class="fa-solid fa-plus"></i> Tambah Tugas</button>
+        </div>
+        <h3 style="margin-top:24px;">File ZIP di Folder PBO</h3>
+        <div class="task-grid" id="pboZipGrid"></div>
+    </section>
+
+<!-- PAGE: ANDROID MOBILE -->
+<section class="page" id="page-android">
+
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+                PROJECT
+            </span>
+
+            <h2>Android Mobile</h2>
+
+            <p class="section-desc">
+                Kumpulan aplikasi mobile yang dibuat menggunakan Android Studio.
+            </p>
+        </div>
+
+        <button class="btn btn-cocoa" onclick="openAddModal('android')">
+            <i class="fa-solid fa-plus"></i>
+            Tambah Project
+        </button>
+    </div>
+
+    <!-- SEARCH & FILTER ANDROID -->
+    <div class="android-toolbar">
+
+        <input
+            type="text"
+            id="androidSearch"
+            class="android-search"
+            placeholder="🔍 Cari project Android..."
+            oninput="renderAndroidTasks()"
+        >
+
+        <div class="android-filters">
+
+            <button
+                class="android-filter active"
+                data-status="all"
+                onclick="setAndroidFilter('all', this)">
+                Semua
+            </button>
+
+            <button
+                class="android-filter"
+                data-status="Selesai"
+                onclick="setAndroidFilter('Selesai', this)">
+                🟢 Selesai
+            </button>
+
+            <button
+                class="android-filter"
+                data-status="Dalam Pengerjaan"
+                onclick="setAndroidFilter('Dalam Pengerjaan', this)">
+                🟡 Pengerjaan
+            </button>
+
+            <button
+                class="android-filter"
+                data-status="Draft"
+                onclick="setAndroidFilter('Draft', this)">
+                ⚪ Draft
+            </button>
+
+        </div>
+    </div>
+
+    <div id="androidCount" class="android-count"></div>
+
+    <div id="android-list" class="android-grid"></div>
+
+</section>
+
+
+    <!-- PAGE: KKN (13 berita + filter + foto headline) -->
+    <section class="page" id="page-kkn">
+        <div class="kkn-banner">
+            <div>
+                <span class="pill butter">27 Juli – 27 Agustus 2026 • Kelompok 2</span>
+                <h2>KKN Lingkungan Cikebel Bawah, Kel. Grogol</h2>
+                <p>Arsip publikasi media Divisi PDD (13 liputan): pembukaan, pemberdayaan berbasis teknologi, penanganan sampah bersama DLH Kota Cilegon, hingga penutupan kegiatan.</p>
+            </div>
+            <a class="btn btn-butter" href="https://www.instagram.com/kkn2_grogol/" target="_blank" rel="noopener">
+                <i class="fa-brands fa-instagram"></i> IG @kkn2_grogol
+            </a>
+        </div>
+
+        <div class="section-head">
+            <div>
+                <h2 id="kknCountTitle">Berita &amp; Liputan Media KKN (13)</h2>
+                <p id="kknCountSub">Menampilkan 13 dari 13 berita</p>
+            </div>
+        </div>
+
+        <div class="news-filters" id="kknFilters">
+            <button class="filter-chip active" data-cat="all" onclick="filterKkn('all', this)">Semua (13)</button>
+            <button class="filter-chip" data-cat="tech" onclick="filterKkn('tech', this)">Pembukaan &amp; Teknologi</button>
+            <button class="filter-chip" data-cat="env" onclick="filterKkn('env', this)">Lingkungan</button>
+            <button class="filter-chip" data-cat="close" onclick="filterKkn('close', this)">Penutupan</button>
+        </div>
+
+        <div class="news-grid" id="kknNewsGrid"></div>
+    </section>
+
+    <!-- PAGE: TENTANG SAYA -->
+    <section class="page" id="page-tentang">
+        <div class="section-head">
+            <div>
+                <h2>Tentang Saya</h2>
+                <p>Biodata lengkap, riwayat sekolah, dan Curriculum Vitae.</p>
+            </div>
+        </div>
+
+        <div class="bento" style="margin-bottom:1.25rem;">
+            <div class="tile span-6">
+                <div>
+                    <div class="tile-top"><span class="pill butter">Biodata</span><i class="fa-solid fa-user"></i></div>
+                    <h3>Mutiara Nhazifa Maulvi Wibowo</h3>
+                    <p>
+                        <strong>Tempat, Tahun Lahir:</strong> Semarang, 11 Februari 2006<br>
+                        <strong>Agama:</strong> Islam<br>
+                        <strong>Status Kuliah:</strong> Semester 5 — Sistem Informasi, STTIKOM Insan Unggul<br>
+                        <strong>Email:</strong> nhazifaatiara@gmail.com<br>
+                        <strong>Domisili:</strong> Perumahan Gedong Cilegon Damai Blok A.20 No. 15, Cilegon
+                    </p>
+                </div>
+            </div>
+
+            <div class="tile span-6">
+                <div>
+                    <div class="tile-top"><span class="pill">Riwayat Pendidikan</span><i class="fa-solid fa-graduation-cap"></i></div>
+                    <h3>Jejak Sekolah &amp; Kampus</h3>
+                    <p>
+                        <strong>PAUD:</strong> Lampung<br>
+                        <strong>TK &amp; TPA:</strong> Merak — TK Bina Athfal<br>
+                        <strong>SD:</strong> SDN Jerang Ilir<br>
+                        <strong>MADRASAH:</strong> Madrasah Jerang Ilir<br>
+                        <strong>MTs:</strong> MTs Al-Inayah<br>
+                        <strong>MA:</strong> MA Al-Inayah<br>
+                        <strong>Perguruan Tinggi:</strong> STTIKOM Insan Unggul (Semester 5)
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cv-card">
+            <div class="cv-head">
+                <div>
+                    <h3>Curriculum Vitae</h3>
+                    <p>Preview langsung dari <code>CV-MutiaraNhazifa.pdf</code></p>
+                </div>
+                <div class="cv-actions">
+                    <a class="btn btn-cocoa" href="CV-MutiaraNhazifa.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square"></i> Buka Tab Baru</a>
+                    <a class="btn btn-butter" href="CV-MutiaraNhazifa.pdf" download="CV-MutiaraNhazifa.pdf"><i class="fa-solid fa-download"></i> Unduh PDF</a>
+                </div>
+            </div>
+            <iframe src="CV-MutiaraNhazifa.pdf#view=FitH" title="CV Mutiara Nhazifa Maulvi Wibowo" class="cv-frame" loading="lazy"></iframe>
+        </div>
+    </section>
+</main>
+<dialog id="taskModal">
+    <form method="dialog" onsubmit="saveTask(event)">
+        <h3>+ Tambah Tugas / Tulisan</h3>
+        <div class="field">
+            <label for="taskCategory">Kategori (boleh ketik sendiri)</label>
+            <input id="taskCategory" type="text" list="categorySuggestions" placeholder="Ketik kategori, misal: Jaringan Komputer / Proyek Akhir" required>
+            <datalist id="categorySuggestions">
+                <option value="Materi Kuliah"></option>
+                <option value="Praktikum PHP"></option>
+                <option value="Tugas PBO"></option>
+                <option value="Android Mobile"></option>
+                <option value="Portofolio"></option>
+                <option value="Web Programming 2"></option>
+                <option value="UTS"></option>
+                <option value="UAS"></option>
+            </datalist>
+        </div>
+        <div class="field">
+            <label for="taskTitle">Judul</label>
+            <input id="taskTitle" type="text" placeholder="Contoh: Laporan Basis Data" required>
+        </div>
+        <div class="field">
+            <label for="taskNote">Catatan Singkat</label>
+            <textarea id="taskNote" rows="3" placeholder="Ringkasan tugas atau progres..."></textarea>
+        </div>
+        <div class="field">
+    <label for="taskStatus">Status Project</label>
+    <select id="taskStatus">
+        <option value="Selesai">🟢 Selesai</option>
+        <option value="Dalam Pengerjaan">🟡 Dalam Pengerjaan</option>
+        <option value="Draft">⚪ Draft</option>
+    </select>
+</div>
+
+<div class="field">
+    <label for="taskTech">Teknologi</label>
+    <input
+        id="taskTech"
+        type="text"
+        placeholder="Contoh: Kotlin, XML, Firebase">
+</div>
+        <div class="field">
+            <label for="taskLink">Link File / Repo / Hosting (opsional)</label>
+            <input id="taskLink" type="text" placeholder="contoh: http://localhost:8080/web2/latihan1.php atau https://...">
+        </div>
+        <div class="modal-actions">
+            <button type="button" class="btn" onclick="closeAddModal()">Batal</button>
+            <button type="submit" class="btn btn-cocoa">Simpan</button>
+        </div>
+    </form>
+</dialog>
+
+<footer>
+    Mutiara Nhazifa Maulvi Wibowo • <a href="https://www.instagram.com/tiaranhazziefa_/" target="_blank" rel="noopener" style="color:var(--cocoa-dark);font-weight:600;">@tiaranhazziefa</a> • WA 089503517413
+</footer>
+
+<script>
+    const STORAGE_KEY = "tiara_notes_tasks_v1";
+
+    function switchPage(page, presetFilter) {
+        document.querySelectorAll(".page").forEach(sec => sec.classList.remove("active"));
+        const target = document.getElementById("page-" + page);
+        if (target) target.classList.add("active");
+        document.querySelectorAll(".nav-tab").forEach(btn => btn.classList.toggle("active", btn.dataset.page === page));
+        if (presetFilter && page === "akademik") {
+            const sel = document.getElementById("filterCategory");
+            if (sel) { sel.value = presetFilter; renderTasks(); }
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openAddModal(presetCat) {
+    const modal = document.getElementById("taskModal");
+
+    if (presetCat) {
+        const map = {
+            php: "Praktikum PHP",
+            pbo: "Tugas PBO",
+            materi: "Materi Kuliah",
+            web2: "Web Programming 2",
+            android: "Android Mobile"
+        };
+
+        document.getElementById("taskCategory").value =
+            map[presetCat] || presetCat;
+    }
+
+    modal?.showModal();
+}
+
+    function closeAddModal() { document.getElementById("taskModal")?.close(); }
+
+    function getTasks() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; }
+    }
+
+    function saveTask(event) {
+        event.preventDefault();
+        const category = document.getElementById("taskCategory").value.trim();
+        const title = document.getElementById("taskTitle").value.trim();
+        const note = document.getElementById("taskNote").value.trim();
+        const link = document.getElementById("taskLink").value.trim();
+        if (!category || !title) return;
+       const tasks = getTasks();
+
+if (window.editingTaskId) {
+    const index = tasks.findIndex(t => t.id === window.editingTaskId);
+
+    if (index !== -1) {
+        tasks[index] = {
+            ...tasks[index],
+            category,
+            title,
+            note,
+            link
+        };
+    }
+
+    window.editingTaskId = null;
+} else {
+    tasks.unshift({
+        id: Date.now(),
+        category,
+        title,
+        note,
+        link
+    });
+}
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+        event.target.reset();
+        document.getElementById("taskStatus").value = "Selesai";
+        
+        closeAddModal();
+
+
+        renderCustomTasks();
+        renderAndroidTasks();
+
+if (category.toLowerCase() === "android mobile") {
+    switchPage("android");
+} else {
+    switchPage("akademik");
+}
+    }
+    function editTask(id) {
+    const tasks = getTasks();
+    const task = tasks.find(t => t.id === id);
+
+    if (!task) return;
+
+document.getElementById("taskCategory").value = task.category || "";
+document.getElementById("taskTitle").value = task.title || "";
+document.getElementById("taskNote").value = task.note || "";
+document.getElementById("taskLink").value = task.link || "";
+document.getElementById("taskStatus").value = task.status || "Selesai";
+document.getElementById("taskTech").value = task.tech || "";
+
+
+    const modal = document.getElementById("taskModal");
+    modal?.showModal();
+
+    window.editingTaskId = id;
+}
+
+function deleteTask(id) {
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(getTasks().filter(t => t.id !== id))
+    );
+
+    renderCustomTasks();
+    renderAndroidTasks();
+}
+    function renderTasks() {
+        const val = document.getElementById("filterCategory")?.value || "all";
+        document.querySelectorAll("#taskGrid .task-card").forEach(card => {
+            const cat = card.dataset.cat || "";
+            card.style.display = (val === "all" || cat === val) ? "" : "none";
+        });
+    }
+
+    function renderCustomTasks() {
+    const grid = document.getElementById("customTasksGrid");
+    if (!grid) return;
+
+    const tasks = getTasks();
+
+    if (!tasks.length) {
+        grid.innerHTML = '<p style="color:var(--muted);">Belum ada tugas tambahan. Klik <strong>+ Tambah Tugas</strong> untuk mengetik sendiri.</p>';
+        return;
+    }
+
+    grid.innerHTML = tasks.map(t => `
+        <article class="task-card">
+            <div class="task-meta">
+                <span>${escapeHtml(t.category)}</span>
+                <button class="icon-btn" title="Hapus" onclick="deleteTask(${t.id})">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </div>
+
+            <h4>${escapeHtml(t.title)}</h4>
+
+            <p>${escapeHtml(t.note || "-")}</p>
+
+            ${t.link ? `
+                <div class="task-actions">
+                    <a href="${escapeAttr(t.link)}" target="_blank" rel="noopener">
+                        Buka Link <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            ` : ""}
+        </article>
+    `).join("");
+}
+
+
+function renderAndroidTasks() {
+    const grid = document.getElementById("android-list");
+    if (!grid) return;
+
+    const tasks = getTasks().filter(
+        t => t.category.trim().toLowerCase() === "android mobile"
+    );
+
+    if (!tasks.length) {
+        grid.innerHTML = `
+            <p style="color:var(--muted);">
+                Belum ada project Android Mobile.
+                Klik <strong>+ Tambah Tugas</strong> untuk menambahkan.
+            </p>
+        `;
+        return;
+    }
+
+    grid.innerHTML = tasks.map(t => `
+        <article class="task-card">
+            <div class="task-meta">
+                <span>
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    Android Mobile
+                </span>
+
+                 <button class="icon-btn" title="Edit"
+                   onclick="editTask(${t.id})">
+                   <i class="fa-solid fa-pen"></i>
+                </button>
+
+                <button class="icon-btn" title="Hapus"
+                    onclick="deleteTask(${t.id})">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </div>
+
+            <h4>${escapeHtml(t.title)}</h4>
+
+            <p>${escapeHtml(t.note || "-")}</p>
+
+            ${t.link ? `
+                <div class="task-actions">
+                    <a href="${escapeAttr(t.link)}"
+                       target="_blank"
+                       rel="noopener">
+                        Buka Project
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            ` : ""}
+        </article>
+    `).join("");
+}
+
+
+function exportTasks() {
+    const blob = new Blob(
+        [JSON.stringify(getTasks(), null, 2)],
+        { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+
+    a.href = url;
+    a.download = "tugas-tiara.json";
+    a.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+
+function resetTasks() {
+    localStorage.removeItem(STORAGE_KEY);
+    renderCustomTasks();
+    renderAndroidTasks();
+}
+
+
+function escapeHtml(str) {
+    return String(str).replace(
+        /[&<>"']/g,
+        s => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[s])
+    );
+}
+
+
+function escapeAttr(url) {
+    const trimmed = String(url).trim();
+
+    if (/^\s*javascript:/i.test(trimmed)) return "#";
+
+    return /^(https?:\/\/|localhost|\/|\.|#)/i.test(trimmed)
+        ? escapeHtml(trimmed)
+        : "#";
+}
+    const kknNews = [
+    { no: 1, src: "siberrayapos.my.id", cat: "tech", title: "Lurah Grogol Harap KKN STTIKOM Insan Unggul Beri Dampak Nyata bagi Masyarakat", url: "https://siberrayapos.my.id/lurah-grogol-harap-kkn-sttikom-insan-unggul-beri-dampak-nyata-bagi-masyarakat/", img: "kkn_news/dlh.jpeg" },
+
+    { no: 2, src: "kopitv.id", cat: "tech", title: "KKN Kelompok 02 STTIKOM Insan Unggul Resmi Dimulai di Kelurahan Grogol", url: "https://kopitv.id/2026/07/27/kkn-kelompok-02-sttikom-insan-unggul-resmi-dimulai-di-kelurahan-grogol/", img: "kkn_news/posyandu.jpeg" },
+
+    { no: 3, src: "pasbana.com", cat: "tech", title: "KKN Kelompok 02 STTIKOM Insan Unggul Dimulai, Bawa Misi Pemberdayaan Masyarakat Berbasis Teknologi", url: "https://www.pasbana.com/2026/07/kkn-kelompok-02-sttikom-insan-unggul-dimulai-bawa-misi-pemberdayaan-masyarakat-berbasis-teknologi.html", img: "kkn_news/pembukaannn.jpeg" },
+
+    { no: 4, src: "pusatsi.com", cat: "tech", title: "Teknologi Jadi Fokus KKN STTIKOM Insan Unggul di Kelurahan Grogol", url: "https://pusatsi.com/teknologi-jadi-fokus-kkn-sttikom-insan-unggul-di-kelurahan-grogol/", img: "kkn_news/sosi.jpeg" },
+
+    { no: 5, src: "indosatunews.com", cat: "tech", title: "KKN Kelompok 02 STTIKOM Insan Unggul Fokus Dorong Pemberdayaan Masyarakat Berbasis Teknologi", url: "https://indosatunews.com/kkn-kelompok-02-sttikom-insan-unggul-fokus-dorong-pemberdayaan-masyarakat-berbasis-teknologi/", img: "kkn_news/kk2.jpeg" },
+
+    { no: 6, src: "siberrayapos.my.id", cat: "tech", title: "Pemberdayaan Masyarakat Berbasis Teknologi: Kelompok 02 STTIKOM IU Laksanakan KKN di Kelurahan Grogol", url: "https://siberrayapos.my.id/pemberdayaan-masyarakat-berbasis-teknologi-kelompok-02-sttikom-iu-laksanakan-kkn-di-kelurahan-grogol/", img: "kkn_news/malpun.jpeg" },
+
+    { no: 7, src: "onediginews.com", cat: "tech", title: "KKN Kelompok 02 STTIKOM Insan Unggul Resmi Dimulai di Kelurahan Grogol", url: "https://onediginews.com/kkn-kelompok-02-sttikom-insan-unggul-resmi-dimulai-di-kelurahan-grogol/", img: "kkn_news/pembukaan.jpeg" },
+
+    { no: 8, src: "delikasia.com", cat: "tech", title: "Lurah Grogol Titip Pesan kepada Mahasiswa KKN: Jaga Nama Baik Almamater dan Beri Dampak Berkelanjutan", url: "https://www.delikasia.com/ragam-berita/lurah-grogol-titip-pesan-kepada-mahasiswa-kkn-jaga-nama-baik-almamater-dan-beri-dampak-berkelanjutan", img: "kkn_news/sosi.jpeg" },
+
+    { no: 9, src: "banpos.co", cat: "env", title: "Dari Sosialisasi hingga Kerja Bakti: KKN STTIKOM Insan Unggul Tangani Persoalan Sampah Cikebel Bawah", url: "https://banpos.co/artikel/2026/08/21/dari-sosialisasi-hingga-kerja-bakti-kkn-sttikom-insan-unggul-tangani-persoalan-sampah-cikebel-bawah/", img: "kkn_news/page26.jpeg" },
+
+    { no: 10, src: "delikasia.com", cat: "env", title: "Respons Gagasan Mahasiswa dan Warga, DLH Kota Cilegon Turunkan Armada dan Edukasi Pengelolaan Sampah", url: "https://www.delikasia.com/ragam-berita/respons-gagasan-mahasiswa-dan-jaga-dlh-kota-cilegon-turunkan-armada-dan-edukasi-warga-cikebel-soal-pengelolaan-sampah-berkelanjutan", img: "kkn_news/dlh.jpeg" },
+
+    { no: 11, src: "onediginews.com", cat: "env", title: "Tokoh Masyarakat Cikebel Buka Akses Lahan untuk Dukung Penanganan Sampah", url: "https://onediginews.com/tokoh-masyarakat-cikebel-buka-akses-lahan-untuk-dukung-penanganan-sampah/", img: "kkn_news/malampuncak.jpeg" },
+
+    { no: 12, src: "askaranews.com", cat: "close", title: "KKN Kelompok 02 STTIKOM Insan Unggul Resmi Berakhir, Lurah Grogol Apresiasi Pendekatan Mahasiswa", url: "https://askaranews.com/2026/12614/daerah/banten/kkn-kelompok-02-sttikom-insan-unggul-resmi-berakhir-lurah-grogol-apresiasi-pendekatan-mahasiswa-kepada-warga/", img: "kkn_news/penutupan.jpeg" },
+
+    { no: 13, src: "lantaknews.com", cat: "close", title: "KKN Kelompok 02 STTIKOM Insan Unggul Resmi Berakhir, Lurah Grogol Apresiasi Pendekatan Mahasiswa", url: "https://lantaknews.com/daerah/8644/2026/kkn-kelompok-02-sttikom-insan-unggul-resmi-berakhir-lurah-grogol-apresiasi-pendekatan-mahasiswa-kepada-warga/", img: "kkn_news/penutupann.jpeg" }
+];
+    function filterKkn(cat, btn) {
+        document.querySelectorAll("#kknFilters .filter-chip").forEach(c => c.classList.remove("active"));
+        if (btn) btn.classList.add("active");
+
+        const list = cat === "all" ? kknNews : kknNews.filter(n => n.cat === cat);
+        const sub = document.getElementById("kknCountSub");
+        if (sub) sub.textContent = `Menampilkan ${list.length} dari ${kknNews.length} berita`;
+
+        const grid = document.getElementById("kknNewsGrid") || document.getElementById("newsGrid");
+        if (!grid) return;
+
+        grid.innerHTML = list.map(n => `
+            <a class="news-card" href="${escapeAttr(n.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit;">
+                <img
+                    class="news-thumb"
+                    src="${n.img}"
+                    alt="${escapeHtml(n.title)}"
+                >
+                <div class="news-source">#${n.no} • ${escapeHtml(n.src)}</div>
+                <h4>${escapeHtml(n.title)}</h4>
+                <div class="news-tag">Divisi PDD • Buka berita <i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+            </a>
+        `).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => filterKkn("all"));
+
+    (function renderPhpStrip() {
+        const PHP_BASE = "http://localhost:8080/web2";
+        const phpGrid = document.getElementById("phpGrid");
+        if (!phpGrid) return;
+        const phpFiles = [
+            { judul: "Latihan 1", ket: "latihan1.php", file: "latihan1.php" },
+            { judul: "Latihan 2", ket: "latihan2.php", file: "latihan2.php" },
+            { judul: "Latihan 3", ket: "latihan3.php", file: "latihan3.php" },
+            { judul: "Latihan 4", ket: "latihan4.php", file: "latihan4.php" },
+            { judul: "Latihan 5", ket: "latihan5.php", file: "latihan5.php" },
+            { judul: "Latihan 6", ket: "latihan6.php", file: "latihan6.php" },
+            { judul: "Latihan 7", ket: "latihan7.php", file: "latihan7.php" },
+            { judul: "Latihan 8", ket: "latihan8.php", file: "latihan8.php" },
+            { judul: "Latihan 9 — GET", ket: "lat9formget.php", file: "lat9formget.php" },
+            { judul: "Latihan 10 — POST", ket: "lat10formpost.php", file: "lat10formpost.php" },
+            { judul: "Latihan 11 — MySQL", ket: "lat11phpmysql.php", file: "lat11phpmysql.php" },
+            { judul: "Latihan 12 — Tabel", ket: "lat12ambildatabel.php", file: "lat12ambildatabel.php" },
+            { judul: "Latihan 12 — Tabel 2", ket: "lat12ambildatabel2.php", file: "lat12ambildatabel2.php" },
+        ];
+        phpGrid.innerHTML = phpFiles.map(item => `
+            <a class="php-item" href="${PHP_BASE}/${item.file}" target="_blank" rel="noopener">
+                <div><strong>${item.judul}</strong><span>${item.ket}</span></div>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        `).join("");
+    })();
+
+    (function renderPboCards() {
+        const grid = document.getElementById("pboGrid");
+        const zipGrid = document.getElementById("pboZipGrid");
+        const pboFiles = [
+            { judul: "Aplikasi SI24", ket: "Proyek aplikasi SI24", file: "pbo/aplikasi_si24.zip" },
+            { judul: "Basdata Simpan SI24", ket: "Praktikum simpan basis data", file: "pbo/Basdata_simpan_SI24.zip" },
+            { judul: "Basis Data SI24", ket: "Arsip basis data SI24", file: "pbo/BasisData_Si24.zip" },
+            { judul: "Contoh 1 Nama", ket: "Latihan awal PBO", file: "pbo/contoh1_nama.zip" },
+            { judul: "Form Pelanggan", ket: "Form input data pelanggan", file: "pbo/FormPelanggan_MutiaraNhazifa.zip" },
+            { judul: "Modul 1", ket: "Praktikum modul 1", file: "pbo/modul1.zip" },
+            { judul: "Mutiara Nhazifa SI24", ket: "Tugas SI24", file: "pbo/mutiaranhazifa_si24.zip" },
+            { judul: "UAS PBO (Utama)", ket: "Project UAS PBO", file: "pbo/MutiaraNhazifa_Uas_PBO.zip" },
+            { judul: "PBO 2 SI24 New (1)", ket: "Revisi PBO 2 SI24", file: "pbo/PBO%202%20SI24%20New%20%281%29.zip" },
+            { judul: "UAS Sistem Medis", ket: "Aplikasi sistem medis", file: "pbo/PBO_UAS_SISTEM_MEDIS_MUTIARANHAZIFA.zip" },
+            { judul: "UTS Sewa Gedung", ket: "Aplikasi penyewaan gedung", file: "pbo/SewaGedung_uts.zip" },
+            { judul: "Singapura Airline", ket: "Sistem reservasi penerbangan", file: "pbo/Singapura_airline_Mutiaranhazifa.zip" },
+            { judul: "Tugas Toyota", ket: "Aplikasi data Toyota", file: "pbo/TugasToyotaMutiara.zip" },
+            { judul: "UAS PBO", ket: "Arsip UAS PBO", file: "pbo/Uas_Pbo_Mutiaranhazifa.zip" },
+            { judul: "UTS Singapura Airline", ket: "Versi UTS reservasi airline", file: "pbo/UTS_Singapura_airline_Mutiaranhazifa.zip" }
+        ];
+        const cardsHtml = pboFiles.map(item => `
+            <article class="task-card">
+                <div class="task-meta"><span>PBO</span><span>ZIP</span></div>
+                <h4>${item.judul}</h4>
+                <p>${item.ket}</p>
+                <div class="task-actions"><a href="${item.file}" download>Download ZIP <i class="fa-solid fa-arrow-right"></i></a></div>
+            </article>
+        `).join("");
+        if (grid) grid.innerHTML = cardsHtml;
+        if (zipGrid) zipGrid.innerHTML = cardsHtml;
+    })();
+
+    renderCustomTasks();
+    filterKkn("all", document.querySelector("#kknFilters .filter-chip"));
+
+    let androidStatusFilter = "all";
+
+function setAndroidFilter(status, btn) {
+
+    androidStatusFilter = status;
+
+    document.querySelectorAll(".android-filter")
+        .forEach(button => button.classList.remove("active"));
+
+    if (btn) {
+        btn.classList.add("active");
+    }
+
+    renderAndroidTasks();
+}
+
+
+function getAndroidStatusClass(status) {
+
+    if (status === "Dalam Pengerjaan") {
+        return "status-proses";
+    }
+
+    if (status === "Draft") {
+        return "status-draft";
+    }
+
+    return "status-selesai";
+}
+
+
+function getAndroidStatusIcon(status) {
+
+    if (status === "Dalam Pengerjaan") {
+        return "🟡";
+    }
+
+    if (status === "Draft") {
+        return "⚪";
+    }
+
+    return "🟢";
+}
+
+
+function renderAndroidTasks() {
+
+    const grid = document.getElementById("android-list");
+
+    if (!grid) return;
+
+    const searchInput = document.getElementById("androidSearch");
+
+    const keyword = searchInput
+        ? searchInput.value.toLowerCase().trim()
+        : "";
+
+    const tasks = getTasks();
+
+    const androidProjects = tasks.filter(task =>
+        String(task.category || "")
+            .toLowerCase()
+            .trim() === "android mobile"
+    );
+
+    const filteredProjects = androidProjects.filter(task => {
+
+        const status = task.status || "Selesai";
+
+        const searchText = `
+            ${task.title || ""}
+            ${task.note || ""}
+            ${task.tech || ""}
+        `.toLowerCase();
+
+        const matchSearch =
+            keyword === "" ||
+            searchText.includes(keyword);
+
+        const matchStatus =
+            androidStatusFilter === "all" ||
+            status === androidStatusFilter;
+
+        return matchSearch && matchStatus;
+    });
+
+
+    const count = document.getElementById("androidCount");
+
+    if (count) {
+
+        count.textContent =
+            `Menampilkan ${filteredProjects.length} dari ${androidProjects.length} project`;
+    }
+
+
+    if (filteredProjects.length === 0) {
+
+        grid.innerHTML = `
+            <div class="android-empty">
+
+                <i
+                    class="fa-solid fa-mobile-screen-button"
+                    style="font-size:32px;margin-bottom:10px;">
+                </i>
+
+                <p>Belum ada project Android yang sesuai.</p>
+
+                <p style="font-size:12px;">
+                    Klik <strong>Tambah Project</strong>
+                    untuk menambahkan project.
+                </p>
+
+            </div>
+        `;
+
+        return;
+    }
+
+
+    grid.innerHTML = filteredProjects.map(task => {
+
+        const status = task.status || "Selesai";
+
+        const techList = String(task.tech || "")
+            .split(",")
+            .map(item => item.trim())
+            .filter(Boolean);
+
+
+        return `
+
+            <article class="android-card">
+
+                <div class="android-content">
+
+                    <div class="android-top">
+
+                        <span class="android-label">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                            Android Mobile
+                        </span>
+
+                        <span class="status-badge ${getAndroidStatusClass(status)}">
+                            ${getAndroidStatusIcon(status)}
+                            ${escapeHtml(status)}
+                        </span>
+
+                    </div>
+
+
+                    <h3>
+                        ${escapeHtml(task.title)}
+                    </h3>
+
+
+                    <p class="android-description">
+                        ${escapeHtml(
+                            task.note ||
+                            "Aplikasi mobile Android Studio."
+                        )}
+                    </p>
+
+
+                    ${
+                        techList.length
+                        ? `
+                            <div class="android-tech">
+
+                                ${techList.map(tech => `
+                                    <span>
+                                        ${escapeHtml(tech)}
+                                    </span>
+                                `).join("")}
+
+                            </div>
+                        `
+                        : ""
+                    }
+
+
+                    <div class="android-actions">
+
+                        ${
+                            task.link
+                            ? `
+                                <a
+                                    class="android-main-action"
+                                    href="${escapeAttr(task.link)}"
+                                    target="_blank"
+                                    rel="noopener">
+
+                                    Buka Project
+                                    <i class="fa-solid fa-arrow-right"></i>
+
+                                </a>
+                            `
+                            : `<span></span>`
+                        }
+
+
+                        <div class="android-icon-actions">
+
+                            <button
+                                class="icon-btn"
+                                title="Edit"
+                                onclick="editTask(${task.id})">
+
+                                <i class="fa-solid fa-pen"></i>
+
+                            </button>
+
+
+                            <button
+                                class="icon-btn"
+                                title="Hapus"
+                                onclick="deleteTask(${task.id})">
+
+                                <i class="fa-solid fa-trash"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        `;
+
+    }).join("");
+}
+
+</script>
+</body>
+</html>
